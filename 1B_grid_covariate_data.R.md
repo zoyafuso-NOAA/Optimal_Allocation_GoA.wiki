@@ -1,6 +1,6 @@
-This script synthesizes the Gulf of Alaska grid used in VAST and assigns bathymetry values to each grid cell. 
+## Synthesize the Gulf of Alaska grid used in VAST and assigns bathymetry values to each grid cell. The spatial domain of the survey optimization is the Gulf of Alaska divided into a roughly 3.7 km resolution grid resulting in N = 22833 total cells. 
 
-The spatial domain of the survey optimization is the Gulf of Alaska divided into a roughly 3.7 km resolution grid resulting in N = 22833 total cells. This script uses five spatial layers to create a dataframe of the grid cells.
+### Data Input: this script uses five spatial layers to create a dataframe of the grid cells.
 
 * ~/data/shapefiles/goa_strata.shp: 
 * ~/data/shapefiles/goagrid_polygons.shp
@@ -8,7 +8,7 @@ The spatial domain of the survey optimization is the Gulf of Alaska divided into
 * ~/data/extrapolation_grid/GOAThorsonGrid.csv
 * ~data/raw_data/split_goa_bathy_ras/: The original bathymetry raster was too large to store on GitHub and thus was split into 9 pieces. In scripts that use the bathymetry raster, the raster pieces are merged using the [SpaDES.tools R package](https://spades-tools.predictiveecology.org/)
 
-Depth values are extracted from the same EFH bathymetry layer used in the CPUE input data section. ~/data/processed/grid_goa.Rdata is created when running  this script and contains a dataframe called grid_goa consisting of N rows. Useful fields for this analysis are stated in the table below:
+### Result output: ~/data/processed/grid_goa.Rdata is created when running this script and contains a dataframe called grid_goa consisting of N rows. Useful fields for this analysis are stated in the table below:
 
 | Field Name          | Description                                 |
 |---------------------|---------------------------------------------|

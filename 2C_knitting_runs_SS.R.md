@@ -4,7 +4,7 @@ The results from each run are synthesized in the knitting_runs_SS.R script.  Sol
 
 | Variable Name       | Description                                                                 | Class Type and Dimensions                                            |
 |---------------------|-----------------------------------------------------------------------------|----------------------------------------------------------------------|
-| `settings`          | cvs and sammple sizes across domains/gulf for each boat effort and species  | dataframe, `ns_all` * `n_boats` rows, 5 columns                      |
+| `settings`          | cvs and sample sizes across districts (domain) and aggregated at the full domain (gulf-wide) for each boat effort and species  | dataframe, `ns_all` * `n_boats` rows, 6 columns                      |
 | `res_df`            | stratum id for each cell in the domain                                      | dataframe, `n_cells` rows, `ns_all` * `n_boats` columns              |
 | `strata_list`       | Collection of `result_list$solution$aggr_strata` from each run              | list of length   `ns_all` * `n_boats`                                |
 | `strata_stats_list` | Collection of stratum-level means and variances across species for each run | list of length `ns_all` * `n_boats`             

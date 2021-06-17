@@ -1,8 +1,8 @@
+## Synthesize bottom trawl data in the format for the VAST R package.
+
 A vector autoregressive spatiotemporal model ([VAST](https://github.com/James-Thorson-NOAA/VAST)) was used to fit single-species operating models for the survey optimization analysis. Catch and effort data from the Gulf of Alaska groundfish bottom trawl survey was used using data from years 1996, 1999, and the odd years from 2003-2019 (`n_years` = 11 total observed survey years). Two types of models were evaluated for each species (`ns` = 26 species), a model with no density covariates and a model with depth modeled as a quadratic effect. Ten-fold cross-validation was used to calculate the mean out-of-fold relative root-mean square error (RRMSE) and the model with lower RMSE was chosen. Finally, biomass density from each selected candidate model were predicted for each species onto the spatiotemporal domain and density predictions from each species was knitted together to produce a 3D array of density predictions. 
 
-## 1A_operating_model.R: synthesizes bottom trawl data in the format of VAST.
-
-Three major datasets are used to synthesize the CPUE data with the major relevant fields as follows:
+### Data Input: Three major datasets are used to synthesize the CPUE data with the major relevant fields as follows:
 
 * ~/data/raw_data/cpue_GOA_selected_spp.csv.gz: species code, year, stratum, catch, effort, vessel ID, cruise ID, haul ID, weight, and numbers. 
 
@@ -12,7 +12,7 @@ Three major datasets are used to synthesize the CPUE data with the major relevan
 
 * ~data/split_goa_bathy_ras/: The original bathymetry raster was too large to store on GitHub and thus was split into 9 pieces. In scripts that use the bathymetry raster, the raster pieces are merged using the [SpaDES.tools R package](https://spades-tools.predictiveecology.org/)
 
-processed/goa_vast_data_input.csv is the output dataframe with relevant fields:
+### Result Output: processed/goa_vast_data_input.csv is the output dataframe with relevant fields:
 
 |      Field Name      |                        Description                       |    Type   |
 |:--------------------:|:--------------------------------------------------------:|:---------:|
@@ -36,3 +36,5 @@ processed/goa_vast_data_input.csv is the output dataframe with relevant fields:
 
 *extracted from the bathymetry layer provided by the EFH work (SOURCE).
 
+
+![Flowchart](https://github.com/zoyafuso-NOAA/Optimal_Allocation_GoA/blob/master/graphics/1A_flow.png)

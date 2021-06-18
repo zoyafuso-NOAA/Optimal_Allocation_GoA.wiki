@@ -1,4 +1,4 @@
-## 1. Input Data and constants [(optimization_data.R)](https://github.com/zoyafuso-NOAA/Optimal_Allocation_GoA/blob/master/analysis_scripts/optimization_data.R)
+## Input Data and constants [(optimization_data.R)](https://github.com/zoyafuso-NOAA/Optimal_Allocation_GoA/blob/master/analysis_scripts/optimization_data.R)
 
 [Video Overview](https://user-images.githubusercontent.com/60302777/120702226-afcca780-c468-11eb-9ae3-9de8bd1cecd6.mp4)
 
@@ -50,3 +50,5 @@ rows with useful fields:
 | WEIGHT               | number of observed years                                                                                                                            |
 | Y1, Y2, ...          | density for a given cell summed across observed years for  each species                                                                             |
 | Y1_SQ_SUM, Y2_SQ_SUM | density-squared for a given cell, summed across observed  years for each species  |
+
+![Workflow](https://github.com/zoyafuso-NOAA/Optimal_Allocation_GoA/blob/master/graphics/2A_flow.png)

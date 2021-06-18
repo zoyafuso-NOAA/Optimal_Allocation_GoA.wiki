@@ -2,16 +2,14 @@
 
 [Video Overview](https://user-images.githubusercontent.com/60302777/120702226-afcca780-c468-11eb-9ae3-9de8bd1cecd6.mp4)
 
-Data for the optimization were synthesized in the optimization_data.R script. 
-It's purpose is to take the VAST model density predictions and create an input 
-dataset in the form that is used in the SamplingStrata package. The depth and 
-E_km fields are used as strata variables. The script creates an .RData file 
-called optimization_data.RData is saved in the [data/](https://github.com/zoyafuso-NOAA/Optimal_Allocation_GoA/tree/master/data)  
-directory. Many of the constants used throughout the subsequent scripts are
-also assigned here. The output of this script is an RData file called
-[optimization_data.RData](https://github.com/zoyafuso-NOAA/Optimal_Allocation_GoA/blob/master/data/optimization_data.RData)
-and contains the following variables and constants: 
+## Data Input: the VAST model density predictions are formatted into a dataset in a form that is used in the SamplingStrata R package.
 
+* ~/data/processed/grid_goa.RData: goa grid with bathymetry
+* ~/data/processed/VAST_fit_D_gct.Rdata: “best” single-species predicted density for each cell (g), species (c) and year (t) in one 3-D array
+* ~/data/processed/VAST_fit_I_gct.Rdata: “best” single-species predicted abundance for each cell (g), species (c) and year (t) in one 3-D array
+
+## Result Output: The output of this script is an RData file called [optimization_data.RData](https://github.com/zoyafuso-NOAA/Optimal_Allocation_GoA/blob/master/data/optimization_data.RData) and contains the following variables: 
+ 
 | Variable Name     | Description                                                                                                                         | Class Type and Dimensions                  |
 |-------------------|-------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------|
 | `ns_opt`              | Number of species included in optimization                                                                                          | numeric vector, length 1                   |
@@ -37,9 +35,7 @@ and contains the following variables and constants:
 | `true_index`          | True abundance index for each species and year. This is the "truth" that is used in the performance metrics when simulating surveys | numeric matrix, `ns_all` rows, `n_years` columns |
 | `true_index_district` | True abundance index for each species and year for each management district. This is the "truth" that is used in the performance metrics when simulating surveys | numeric array, dimensions: `ns_all`, `n_years`, `n_districts` |
 
-`frame_all` and `frame_district` is the main data input used in the gulf-wide
-and district-level optimizations, respectively. Both dataframes had`n_cells`
-rows with useful fields:
+`frame_all` and `frame_district` is the main data input used in the gulf-wide and district-level optimizations, respectively. Both dataframes have `n_cells` rows with useful fields listed below:
 
 | Field Name           | Description                                                                                                                                         |
 |----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|

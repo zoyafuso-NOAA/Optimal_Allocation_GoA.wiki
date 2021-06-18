@@ -27,5 +27,5 @@ This grid is used as the input grid in VAST and is the spatial
 resolution where the VAST model predicts onto: 
 
 ![Spatial domain of the Gulf of Alaska (black), N = 22833.](https://github.com/zoyafuso-NOAA/Optimal_Allocation_GoA/blob/master/graphics/domain.png)
-
+![Workflow](https://github.com/zoyafuso-NOAA/Optimal_Allocation_GoA/blob/master/graphics/1B_flow.png)
 

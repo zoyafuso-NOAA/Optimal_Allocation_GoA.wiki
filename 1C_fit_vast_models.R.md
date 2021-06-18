@@ -20,3 +20,5 @@ Finally, various diagnostics plots are created and saved within a separate subdi
 * /diagnostics/quantile_residuals.png: QQ DHARMAa residual plot
 * /diagnostics/quantile_residuals_on_map.png: spatial distribution of DHARMAaresiduals
 * /diagnostics/Table_for_SS3.csv: Abundance Index w/ SEs
+
+![Workflow](https://github.com/zoyafuso-NOAA/Optimal_Allocation_GoA/blob/master/graphics/1C_flow.png)

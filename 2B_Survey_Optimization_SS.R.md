@@ -2,7 +2,14 @@
 
 [Video Overview](https://user-images.githubusercontent.com/60302777/120753219-b33f4d80-c4bf-11eb-88e1-f2a52f5faab0.mp4)
 
-Gulf-wide and district-level single-species optimizations are first conducted. Ten strata are used for the gulf-wide optimization and five strata per district are used for the district-level optimization. Optimized single-species CVs are used as the lower limit for the subsequent multispecies survey optimizations, so we need to conduct these single-species analyses first. Optimizations were conducted at each boat effort level (../boat1, ../boat2, ../boat3). Each run of the optimization is saved in its own directory, which contains the following files:
+## Data Input: 
+
+*~/data/processed/grid_goa.RData: goa grid with bathymetry
+*~/data/processed/optimization_data.RData: constants and optimization data input
+
+Gulf-wide and district-level single-species optimizations are first conducted. Ten strata are used for the gulf-wide optimization and five strata per district are used for the district-level optimization. Optimized single-species CVs are used as the lower limit for the subsequent multispecies survey optimizations, so we need to conduct these single-species analyses first. 
+
+## Result Output: optimizations were conducted at each boat effort level (../boat1, ../boat2, ../boat3). Each run of the optimization is saved in its own directory, which contains the following files:
 
 | File Name                  | Description                                                         |
 |----------------------------|---------------------------------------------------------------------|

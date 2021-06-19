@@ -9,7 +9,9 @@
 
 Gulf-wide and district-level single-species optimizations are first conducted. Ten strata are used for the gulf-wide optimization and five strata per district are used for the district-level optimization. Optimized single-species CVs are used as the lower limit for the subsequent multispecies survey optimizations, so we need to conduct these single-species analyses first. 
 
-## Result Output: optimizations were conducted at each boat effort level (../boat1, ../boat2, ../boat3). Each run of the optimization is saved in its own directory, which contains the following files:
+## Result Output: 
+
+Optimizations were conducted at each boat effort level (../boat1, ../boat2, ../boat3). Each run of the optimization is saved in its own directory, which contains the following files:
 
 | File Name                  | Description                                                         |
 |----------------------------|---------------------------------------------------------------------|

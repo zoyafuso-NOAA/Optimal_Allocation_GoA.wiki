@@ -1,6 +1,17 @@
 ## Survey Optimization--Multi-Species Optimizations [(Survey_Optimization.R)](https://github.com/zoyafuso-NOAA/Optimal_Allocation_GoA/blob/master/analysis_scripts/Survey_Optimization.R)
 
-Multispecies optimizations are conducted for each boat level and two levels of total number of strata: 10 and 15 total strata for the gulf-wide survey optimizations (full_domain/) and three and five strata per district for the district-level survey optimizations. Results form each run of the optimization are saved in a unique own directory (e.g., ~/results/full_domain/boat1/Str10/Run1/)
+## Data Input: 
+
+* ~/data/processed/grid_goa.RData: goa grid with bathymetry
+* ~/data/processed/optimization_data.RData: constants and optimization data input
+* ~/results/full_domain/Single_Species_Optimization/optimization_knitted_results.RData: single species gulf-wide optimal survey solutions 
+* ~/results/district/Single_Species_Optimization/optimization_knitted_results.RData: single species district-level optimal survey solutions 
+
+Multispecies optimizations are conducted for each boat level and two levels of total number of strata: 10 and 15 total strata for the gulf-wide survey optimizations (full_domain/) and three and five strata per district for the district-level survey optimizations. 
+
+## Result Output:
+
+Results from each run of the optimization are saved in a unique own directory (e.g., ~/results/full_domain/boat1/Str10/Run1/)
 
 | File Name                  | Description                                                         |
 |----------------------------|---------------------------------------------------------------------|

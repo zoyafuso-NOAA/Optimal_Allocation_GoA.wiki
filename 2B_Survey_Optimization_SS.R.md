@@ -4,8 +4,8 @@
 
 ## Data Input: 
 
-*~/data/processed/grid_goa.RData: goa grid with bathymetry
-*~/data/processed/optimization_data.RData: constants and optimization data input
+* ~/data/processed/grid_goa.RData: goa grid with bathymetry
+* ~/data/processed/optimization_data.RData: constants and optimization data input
 
 Gulf-wide and district-level single-species optimizations are first conducted. Ten strata are used for the gulf-wide optimization and five strata per district are used for the district-level optimization. Optimized single-species CVs are used as the lower limit for the subsequent multispecies survey optimizations, so we need to conduct these single-species analyses first. 
 

@@ -1,8 +1,10 @@
-## Input Data and constants [(optimization_data.R)](https://github.com/zoyafuso-NOAA/Optimal_Allocation_GoA/blob/master/analysis_scripts/optimization_data.R)
+## Input Data and constants [(optimization_data.R)](https://github.com/zoyafuso-NOAA/Optimal_Allocation_GoA/blob/master/analysis_scripts/2A_optimization_data.R)
 
 [Video Overview](https://user-images.githubusercontent.com/60302777/120702226-afcca780-c468-11eb-9ae3-9de8bd1cecd6.mp4)
 
-## Data Input: the VAST model density predictions are formatted into a dataset in a form that is used in the SamplingStrata R package.
+## Data Input
+
+The VAST model density predictions are formatted into a dataset in a form that is used in the SamplingStrata R package.
 
 * ~/data/processed/grid_goa.RData: goa grid with bathymetry
 * ~/data/processed/VAST_fit_D_gct.Rdata: “best” single-species predicted density for each cell (g), species (c) and year (t) in one 3-D array
@@ -31,20 +33,5 @@
 | `district_vals`       | district index for each cell in the spatial domain                                                                                     | numeric vector, length `n_cells` |
 | `inpfc_vals_current`   | International North Pacific Fisheries Commission (INPFC) statistical areas index for each cell in the spatial domain                  | numeric vector, length `n_cells` |
 | `n_iters`             | Total number of times a survey is simulated, (`n_iters` = 1000)                                                                        | numeric vector, length 1                   |
-| `true_mean`           | True mean densities for each species and year. This is the "truth" that is used in the performance metrics when simulating surveys  | numeric matrix, `ns_all` rows, `n_years` columns |
-| `true_index`          | True abundance index for each species and year. This is the "truth" that is used in the performance metrics when simulating surveys | numeric matrix, `ns_all` rows, `n_years` columns |
-| `true_index_district` | True abundance index for each species and year for each management district. This is the "truth" that is used in the performance metrics when simulating surveys | numeric array, dimensions: `ns_all`, `n_years`, `n_districts` |
-
-`frame_all` and `frame_district` is the main data input used in the gulf-wide and district-level optimizations, respectively. Both dataframes have `n_cells` rows with useful fields listed below:
-
-| Field Name           | Description                                                                                                                                         |
-|----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
-| domainvalue          | management district id (1, 2, ..., `n_districts` for frame_district or 1 for frame_all)                                                             |
-| id                   | unique ID for each sampling cell                                                                                                                    |
-| X1                   | strata variable 1: longitude in eastings (km). Because the optimization does not read in negative values, the values are scaled so that the lowest value is 0 |
-| X2                   | strata variable 2: depth of cell (m)                                                                                                                |
-| WEIGHT               | number of observed years                                                                                                                            |
-| Y1, Y2, ...          | density for a given cell summed across observed years for  each species                                                                             |
-| Y1_SQ_SUM, Y2_SQ_SUM | density-squared for a given cell, summed across observed  years for each species  |
 
 ![Workflow](https://github.com/zoyafuso-NOAA/Optimal_Allocation_GoA/blob/master/graphics/2A_flow.png)

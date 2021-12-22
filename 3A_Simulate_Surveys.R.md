@@ -1,37 +1,39 @@
-## Survey Simulation and Performance Metrics [(Simulate_Surveys.R)](https://github.com/zoyafuso-NOAA/Optimal_Allocation_GoA/blob/master/analysis_scripts/Simulate_Surveys.R): Optimized and current stratified survey designs are simulated on the spatial domain for each observed year. For a given combination of the optimized survey--number of strata and level of optimization (district or gulf-wide)-- and the current survey three result objects are saved. The result names are long but the codes are generally:
+## Survey Simulation and Performance Metrics [(Simulate_Surveys.R)](https://github.com/zoyafuso-NOAA/Optimal_Allocation_GoA/blob/master/analysis_scripts/Simulate_Surveys.R)
 
-SUR_XXX_YYY_STR_ZZZ_AAA.RData
+Optimized and current stratified survey designs are simulated for each scenario A-M (see main page table)
 
-XXX refers to either the optimized (XXX = opt) or current  (XXX = cur) survey.
+## Script Inputs
 
-YYY refers to whether the optimization was conducted on the gulf-wide scale 
-(YYY = full_domain) or separately for each district (YYY = district)
+Constants
+* ~/data/processed/optimization_data.RData:
+* ~/data/processed/grid_goa.RData:
+* ~/data/processed/prednll_VAST_models.RData:
+* ~/data/processed/VAST_fit_I_gct.RData:
 
-ZZZ refers to how many strata the optimized survey has (10 or 15 total for 
-the gulf-wide optimization or 3 or 5 strata per district for the 
-district-wide optimization).
+Station allocations for current strata
+* data/GOA 2019 stations by stratum.xlsx
+* data/GOA2019_ 3 boat_825_RNDM_stations.xlsx
 
-AAA refers to the result type. AAA = simulation_result has the true cv and
-relative root mean square error of CV associated with the mean density 
-estimates. Within this RData file are the following variables:
+Function to simulate survey and report estimated index, CV, and bias of index
+* modified_functions/sim_fns.R
 
-* `SUR_XXX_YYY_STR_ZZZ_true_cv` and `SUR_XXX_YYY_STR_ZZZ_rrmse_cv` are 4-D
-arrays with dimensions (`n_obs_cv`, `n_years`, `ns_all`, `n_boats`). 
-These arrays hold the true cv and rrmse of cv for each observation cv 
-scenario, year, species, and number of boats. 
+For each scenario option, species are looped and within each loop, the simulated densities stored on an external drive from script [1C_fit_vast_models.R](https://github.com/zoyafuso-NOAA/Optimal_Allocation_GoA/blob/master/analysis_scripts/1C_fit_vast_models.R) are loaded, e.g.:
 
-* `SUR_XXX_YYY_STR_ZZZ_sim_mean`, `SUR_XXX_YYY_STR_ZZZ_sim_cv`,
-`SUR_XXX_YYY_STR_ZZZ_rb_agg`, and `SUR_XXX_YYY_STR_ZZZ_log_rb_agg`,
-are 5-D arrays with dimensions (`n_obs_cv`, `n_years`, `ns_all`, `n_boats`,
-`n_iters`). These arrays hold the estimated sample means and cvs, relative bias, 
-andclog bias ratio for each observation cv scenario, year, species, number of
-boats, and survey replicate. Bias estimates are calculated for the 
-abundance indices. 
+* External_Drive/species_name/simulated_data.RData
 
-AAA = rb_district has the relative bias of the abundance index. Within this
-RData file is the variable `SUR_XXX_YYY_STR_ZZZ_rb_district`, a 5-D array
-with dimensions (`n_obs_cv`, `n_years`, `ns_all`, `n_boats`, `n_iters`).
+1000 survey replicates are conducted for each of the three levels of boat effort. A unique seed is set for each survey replicate. 
 
-AAA = log_rb_district has the log bias ratio of the abundance index. Within 
-this RData file is the variable `SUR_XXX_YYY_STR_ZZZ_log)rb_district`, a 5-D
-array with dimensions (`n_obs_cv`, `n_years`, `ns_all`, `n_boats`, `n_iters`).
+## Script Outputs
+For each scenario, simulation results are saved as an RData file (simulation_results.RData) in the following format: ~results/scenario_LETTER/Multispecies_Optimization/Str_strata_number/simulation_results.RData. The following objects are stored in that RData fie.. 
+
+| Variable Name                  | Description                                              | Class Type and Dimensions                                            |
+|--------------------------------|----------------------------------------------------------|----------------------------------------------------------------------|
+| `STRS_sim_index`               | Estimated gulf-wide abundance index                      | array; dim(`n_years`, `ns_all`, `n_boats`, `n_iters`)                |
+| `STRS_sim_cv`                  | Estimated CV of gulf-wide abundance index                | array; dim(`n_years`, `ns_all`, `n_boats`, `n_iters`)                |
+| `STRS_rel_bias_est`            | Relative bias of estimated gulf-wide index               | array; dim(`n_years`, `ns_all`, `n_boats`, `n_iters`)                |
+|                                |                                                          |                                                                      |
+| `STRS_rel_bias_index_district` | Relative bias of estimated index by district             | array; dim(`n_years`, `ns_all`, `n_boats`,`n_districts`,  `n_iters`) |
+| `STRS_log_bias_index_district` | Relative bias (log-ratio) of estimated index by district | array; dim(`n_years`, `ns_all`, `n_boats`,`n_districts`,  `n_iters`) |
+|                                |                                                          |                                                                      |
+| `STRS_true_cv_array`           | True CV                                                  | array; dim(`n_years`, `ns_all`, `n_boats`)                           |
+| `STRS_rrmse_cv_array`          | Relative root mean square error of the CV                | array; dim(`n_years`, `ns_all`, `n_boats`)                           |

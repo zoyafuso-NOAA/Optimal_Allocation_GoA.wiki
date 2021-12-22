@@ -1,7 +1,5 @@
 ## Survey Optimization--Single Species Optimizations [(Survey_Optimization_SS.R)](https://github.com/zoyafuso-NOAA/Optimal_Allocation_GoA/blob/master/analysis_scripts/Survey_Optimization_SS.R)
 
-[Video Overview](https://user-images.githubusercontent.com/60302777/120753219-b33f4d80-c4bf-11eb-88e1-f2a52f5faab0.mp4)
-
 ## Script Inputs: 
 
 * [~/data/processed/grid_goa.RData](https://github.com/zoyafuso-NOAA/Optimal_Allocation_GoA/blob/master/data/processed/grid_goa.RData): goa grid with bathymetry

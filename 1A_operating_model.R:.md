@@ -10,7 +10,7 @@ A vector autoregressive spatiotemporal model ([VAST](https://github.com/James-Th
 
 * ~data/raw_data/species.csv: key for species codes
 
-* ~data/split_goa_bathy_ras/: The original bathymetry raster was too large to store on GitHub and thus was split into 9 pieces. In scripts that use the bathymetry raster, the raster pieces are merged using the [SpaDES.tools R package](https://spades-tools.predictiveecology.org/)
+* ~data/split_goa_bathy_ras/: The original bathymetry raster (2022 EFH 5-year Review; Laman et al. in prep.) was too large to store on GitHub and thus was split into 9 pieces. In scripts that use the bathymetry raster, the raster pieces are merged using the [SpaDES.tools R package](https://spades-tools.predictiveecology.org/)
 
 ### Result Output: processed/goa_vast_data_input.csv is the output dataframe with relevant fields:
 
@@ -19,14 +19,10 @@ A vector autoregressive spatiotemporal model ([VAST](https://github.com/James-Th
 |         YEAR         | year                                                     |  integer  |
 |        SURVEY        | which survey (only "GOA")                                | character |
 |     BOTTOM_DEPTH     | recorded bottom depth (m)                                |  integer  |
-|  SURFACE_TEMPERATURE | surface temperature (degrees C)                          |  numeric  |
-|        EFFORT        | effort (units?)                                          |  numeric  |
+|        EFFORT        | effort (km^2)                                            |  numeric  |
 |        WEIGHT        | catch weight (kg)                                        |  numeric  |
 |       LATITUDE       | latitude                                                 |  numeric  |
 |       LONGITUDE      | longitude                                                |  numeric  |
-|         DATE         | date of trawl                                            | character |
-|          DAY         | day of trawl                                             | integer   |
-|         MONTH        | month of trawl                                           | integer   |
 |     SPECIES_NAME     | species name, scientific                                 | character |
 |      COMMON_NAME     | species name, common                                     | character |
 |       DEPTH_EFH      | depth from EFH layer*                                    | numeric   |
@@ -34,7 +30,6 @@ A vector autoregressive spatiotemporal model ([VAST](https://github.com/James-Th
 |   LOG_DEPTH_EFH_CEN  | LOG_DEPTH_EFH centered to a standard normal distribution | numeric   |
 | LOG_DEPTH_EFH_CEN_SQ | Square of LOG_DEPTH_EFH_CEN                              | numeric   |
 
-*extracted from the bathymetry layer provided by the EFH work (SOURCE).
-
+*extracted from the bathymetry layer provided by the EFH work (Laman et al. in prep.).
 
 ![Flowchart](https://github.com/zoyafuso-NOAA/Optimal_Allocation_GoA/blob/master/graphics/1A_flow.png)

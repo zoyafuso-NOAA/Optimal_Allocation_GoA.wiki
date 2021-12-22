@@ -1,7 +1,5 @@
 ## Input data and constants [(optimization_data.R)](https://github.com/zoyafuso-NOAA/Optimal_Allocation_GoA/blob/master/analysis_scripts/2A_optimization_data.R)
 
-[Video Overview](https://user-images.githubusercontent.com/60302777/120702226-afcca780-c468-11eb-9ae3-9de8bd1cecd6.mp4)
-
 ## Script Inputs
 
 * [~/data/processed/grid_goa.RData](https://github.com/zoyafuso-NOAA/Optimal_Allocation_GoA/blob/master/data/processed/grid_goa.RData): goa grid with bathymetry
